@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Telco Churn Prediction</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; margin: 40px; background: #f7f9fc; }
+        .container { background: white; padding: 30px; border-radius: 10px; width: 450px; margin: auto; box-shadow: 0 0 15px rgba(0,0,0,0.1); }
+        input, select { width: 100%; padding: 8px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; }
+        label { font-weight: bold; display: block; margin-top: 10px; }
+        button { background: #007bff; color: white; padding: 10px; border: none; cursor: pointer; width: 100%; border-radius: 5px; }
+        button:hover { background: #0056b3; }
+        small { color: #777; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Telco Customer Churn Prediction</h2>
+        <p>Enter details below to predict whether a customer will churn.</p>
+
+        <form action="/predict" method="post">
+
+            <label>Satisfaction Score</label>
+            <input type="number" name="Satisfaction Score" step="0.1" placeholder="e.g. 3.5 (scale of 1–5)" required>
+
+            <label>Contract</label>
+            <select name="Contract" required>
+                <option value="Month-to-Month">Month-to-Month</option>
+                <option value="One Year">One Year</option>
+                <option value="Two Year">Two Year</option>
+            </select>
+
+            <label>Complaint Frequency</label>
+            <input type="number" name="Complaint Frequency" step="1" placeholder="e.g. 2 complaints/month" required>
+
+            <label>Online Security</label>
+            <select name="Online Security" required>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+            </select>
+
+            <label>Dependents</label>
+            <select name="Dependents" required>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+            </select>
+
+            <label>Tenure in Months</label>
+            <input type="number" name="Tenure in Months" step="1" placeholder="e.g. 24" required>
+
+            <label>Number of Referrals</label>
+            <input type="number" name="Number of Referrals" step="1" placeholder="e.g. 3" required>
+
+            <label>Streaming TV</label>
+            <select name="Streaming TV" required>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+            </select>
+
+            <label>Monthly Charge</label>
+            <input type="number" name="Monthly Charge" step="0.01" placeholder="e.g. 68.75" required>
+
+            <button type="submit">Predict</button>
+        </form>
+    </div>
+</body>
+</html>

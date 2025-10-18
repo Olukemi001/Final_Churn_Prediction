@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Telco Churn Prediction Result</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; margin: 40px; background: #f7f9fc; }
+        .container { background: white; padding: 30px; border-radius: 10px; width: 450px; margin: auto; box-shadow: 0 0 15px rgba(0,0,0,0.1); text-align: center; }
+        h2 { margin-bottom: 10px; }
+        .risk { font-weight: bold; padding: 5px 10px; border-radius: 5px; color: white; display: inline-block; margin-top: 10px; }
+        .input-data { text-align: left; margin-top: 20px; }
+        .input-data label { font-weight: bold; display: inline-block; width: 160px; }
+        button { background: #007bff; color: white; padding: 10px; border: none; cursor: pointer; border-radius: 5px; margin-top: 20px; width: 100%; }
+        button:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Prediction Result</h2>
+        <p>{{ prediction }}</p>
+        <p>Probability of Churn: {{ probability }}</p>
+        <span class="risk" style="background-color: {{ color }}">{{ risk }} Risk</span>
+
+        <div class="input-data">
+            <h3>Customer Input Data</h3>
+            {% for key, value in input_data.items() %}
+                <p><label>{{ key }}:</label> {{ value }}</p>
+            {% endfor %}
+        </div>
+
+        <form action="/" method="get">
+            <button type="submit">Predict Another Customer</button>
+        </form>
+    </div>
+</body>
+</html>
